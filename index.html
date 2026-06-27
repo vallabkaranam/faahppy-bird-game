@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"
+    />
+    <title>FAAH Runner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bungee&family=DM+Sans:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hud-card">
+        <div class="title-row">
+          <div>
+            <p class="eyebrow">Voice Runner</p>
+            <h1>FAAH Runner</h1>
+          </div>
+          <div class="status-pill" id="speechStatus">Mic: not enabled</div>
+        </div>
+
+        <p class="summary">
+          Say <strong>FAAH</strong> in short bursts to flap through the pillars.
+          Tap or press Space anytime as backup controls.
+        </p>
+
+        <div class="controls">
+          <button id="micButton" class="primary">Start / Enable Microphone</button>
+          <button id="restartButton" class="ghost">Restart Run</button>
+        </div>
+
+        <div class="meters">
+          <div class="meter">
+            <div class="meter-label-row">
+              <span>Mic Volume</span>
+              <span id="volumeLabel">0%</span>
+            </div>
+            <div class="meter-track"><div id="volumeFill" class="meter-fill"></div></div>
+          </div>
+
+          <div class="meter">
+            <div class="meter-label-row">
+              <span>Voice Flap</span>
+              <span id="gateLabel">Ready</span>
+            </div>
+            <div class="meter-track warm">
+              <div id="gateFill" class="meter-fill warm"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <span class="stat-label">Score</span>
+            <strong id="scoreValue">0</strong>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Best</span>
+            <strong id="bestValue">0</strong>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Backup</span>
+            <strong id="modeValue">Tap / Space</strong>
+          </div>
+        </div>
+
+        <p id="message" class="message">
+          Enable the mic, then use short FAAH bursts. Tap or Space also flaps.
+        </p>
+      </section>
+
+      <section class="game-card">
+        <canvas id="gameCanvas" width="960" height="540" aria-label="FAAH Runner game canvas"></canvas>
+        <div class="touch-tip">Short bursts work better than holding your voice.</div>
+      </section>
+    </main>
+
+    <script type="module" src="./app.js?v=voice-flappy-final"></script>
+  </body>
+</html>
